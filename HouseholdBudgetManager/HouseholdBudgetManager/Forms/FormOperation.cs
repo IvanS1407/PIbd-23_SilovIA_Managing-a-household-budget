@@ -12,8 +12,14 @@ public partial class FormOperation : Form
     {
         InitializeComponent();
         _operationRepository = operationRepository ?? throw new ArgumentNullException(nameof(operationRepository));
-        comboBoxFamilyMember.DataSource = familyRepository.ReadFamilyMembers().ToList();
-        comboBoxFamilyMember.DisplayMember = "Surname";
+        comboBoxFamilyMember.DataSource = familyRepository.ReadFamilyMembers()
+                                        .Select(x => new
+                                        {
+                                            x.Id,
+                                            FullName = $"{x.Surname} {x.Name}".Trim()
+                                        })
+                                        .ToList();
+        comboBoxFamilyMember.DisplayMember = "Fullname";
         comboBoxFamilyMember.ValueMember = "Id";
         comboBoxFamilyMember.SelectedIndex = -1;
 

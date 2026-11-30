@@ -26,7 +26,7 @@ public partial class FormBudgetCategory : Form
                 }
 
                 textBoxNameBudgetCategory.Text = budgetCategory.Name;
-                comboBoxBudgetCategory.SelectedItem = budgetCategory.CategoryType;
+                comboBoxBudgetCategory.SelectedValue = budgetCategory.CategoryType;
                 foreach (PaymentMethods method in Enum.GetValues(typeof(PaymentMethods)))
                 {
                     if (method != PaymentMethods.None && budgetCategory.PaymentMethods.HasFlag(method))
@@ -50,8 +50,12 @@ public partial class FormBudgetCategory : Form
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
         comboBoxBudgetCategory.DataSource = Enum.GetValues<CategoryType>()
                                                 .Where(x => x != CategoryType.None)
+                                                .Select(x => new { Value = x, Text = x.GetDescription() })
                                                 .ToList();
+        comboBoxBudgetCategory.DisplayMember = "Text";
+        comboBoxBudgetCategory.ValueMember = "Value";
         comboBoxBudgetCategory.SelectedIndex = -1;
+        checkedListBoxBudgetCategoryPaymentMethods.Format += checkedListBoxBudgetCategoryPaymentMethods_Format;
         foreach (PaymentMethods method in Enum.GetValues(typeof(PaymentMethods)))
         {
             if (method != PaymentMethods.None)
@@ -99,8 +103,13 @@ public partial class FormBudgetCategory : Form
         return BudgetCategory.CreateCategory(
             id,
             textBoxNameBudgetCategory.Text,
-            (CategoryType)comboBoxBudgetCategory.SelectedItem!,
+            (CategoryType)comboBoxBudgetCategory.SelectedValue!,
             paymentMethods
         );
+    }
+
+    private void checkedListBoxBudgetCategoryPaymentMethods_Format(object sender, ListControlConvertEventArgs e)
+    {
+        e.Value = ((Enum)e.ListItem).GetDescription();
     }
 }

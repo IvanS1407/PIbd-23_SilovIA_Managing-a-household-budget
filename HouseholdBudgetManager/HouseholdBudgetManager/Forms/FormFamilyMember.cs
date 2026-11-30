@@ -26,7 +26,7 @@ public partial class FormFamilyMember : Form
                 textBoxSurname.Text = member.Surname;
                 textBoxName.Text = member.Name;
                 textBoxLastname.Text = member.LastName;
-                comboBoxRoles.SelectedItem = member.Role;
+                comboBoxRoles.SelectedValue = member.Role;
                 dateTimePickerBirthDate.Value = member.BirthDate;
                 _memberId = value;
             }
@@ -41,7 +41,11 @@ public partial class FormFamilyMember : Form
     public FormFamilyMember(IFamilyMemberRepository memberRepository)
     {
         InitializeComponent();
-        comboBoxRoles.DataSource = Enum.GetValues(typeof(FamilyRole));
+        comboBoxRoles.DataSource = Enum.GetValues<FamilyRole>()
+                                   .Select(x => new { Value = x, Text = x.GetDescription() })
+                                   .ToList();
+        comboBoxRoles.DisplayMember = "Text";
+        comboBoxRoles.ValueMember = "Value";
         dateTimePickerBirthDate.MaxDate = DateTime.Today;
         _repository = memberRepository ?? throw new ArgumentNullException(nameof(memberRepository));
     }
@@ -81,6 +85,6 @@ public partial class FormFamilyMember : Form
                                     textBoxSurname.Text,
                                     textBoxLastname.Text,
                                     dateTimePickerBirthDate.Value.Date,
-                                    (FamilyRole)comboBoxRoles.SelectedItem!
+                                    (FamilyRole)comboBoxRoles.SelectedValue!
         );
 }
