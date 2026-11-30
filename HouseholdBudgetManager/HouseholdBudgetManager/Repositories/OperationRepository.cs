@@ -39,7 +39,11 @@ public class OperationRepository : IOperationRepository
         _logger.LogInformation("Чтение операций");
         try
         {
-            var query = _context.Operations.AsNoTracking().AsQueryable();
+            var query = _context.Operations
+                                        .Include(x => x.FamilyMember)
+                                        .Include(x => x.Category)
+                                        .AsNoTracking()
+                                        .AsQueryable();
             if (dateFrom.HasValue)
             {
                 query = query.Where(x => x.OperationDate >= dateFrom.Value);

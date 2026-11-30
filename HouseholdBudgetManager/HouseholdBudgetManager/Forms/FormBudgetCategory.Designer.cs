@@ -71,6 +71,7 @@
             checkedListBoxBudgetCategoryPaymentMethods.Name = "checkedListBoxBudgetCategoryPaymentMethods";
             checkedListBoxBudgetCategoryPaymentMethods.Size = new Size(326, 109);
             checkedListBoxBudgetCategoryPaymentMethods.TabIndex = 3;
+            checkedListBoxBudgetCategoryPaymentMethods.Format += checkedListBoxBudgetCategoryPaymentMethods_Format;
             // 
             // labelBudgetCategoryType
             // 

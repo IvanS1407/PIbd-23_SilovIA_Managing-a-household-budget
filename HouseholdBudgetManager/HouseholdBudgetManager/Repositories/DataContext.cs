@@ -45,11 +45,11 @@ public class DataContext : DbContext
         {
             entity.Property(x => x.Amount).HasPrecision(12, 2);
             entity.Property(x => x.OperationDate).HasColumnType("timestamp");
-            entity.HasOne<FamilyMember>()
+            entity.HasOne(x => x.FamilyMember)
                          .WithMany()
                          .HasForeignKey(x => x.FamilyMemberId)
                          .OnDelete(DeleteBehavior.Restrict);
-            entity.HasOne<BudgetCategory>()
+            entity.HasOne(x => x.Category)
                          .WithMany()
                          .HasForeignKey(x => x.CategoryId)
                          .OnDelete(DeleteBehavior.Restrict);
@@ -72,7 +72,7 @@ public class DataContext : DbContext
                          .WithMany(x => x.BudgetPlanCategories)
                          .HasForeignKey(x => x.BudgetPlanId)
                          .OnDelete(DeleteBehavior.Cascade);
-            entity.HasOne<BudgetCategory>()
+            entity.HasOne(x => x.Category)
                          .WithMany()
                          .HasForeignKey(x => x.CategoryId)
                          .OnDelete(DeleteBehavior.Restrict);
