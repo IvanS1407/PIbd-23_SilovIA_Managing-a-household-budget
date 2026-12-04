@@ -36,6 +36,7 @@
             operationsBudgetToolStripMenuItem = new ToolStripMenuItem();
             budgetPlansToolStripMenuItem = new ToolStripMenuItem();
             reportsToolStripMenuItem = new ToolStripMenuItem();
+            wordReportsToolStripMenuItem = new ToolStripMenuItem();
             menuStripHeader.SuspendLayout();
             SuspendLayout();
             // 
@@ -93,9 +94,17 @@
             // 
             // reportsToolStripMenuItem
             // 
+            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordReportsToolStripMenuItem });
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
             reportsToolStripMenuItem.Size = new Size(71, 23);
             reportsToolStripMenuItem.Text = "Отчеты";
+            // 
+            // wordReportsToolStripMenuItem
+            // 
+            wordReportsToolStripMenuItem.Name = "wordReportsToolStripMenuItem";
+            wordReportsToolStripMenuItem.Size = new Size(206, 24);
+            wordReportsToolStripMenuItem.Text = "Отчеты в Word";
+            wordReportsToolStripMenuItem.Click += wordReportsToolStripMenuItem_Click;
             // 
             // FormBudgetManager
             // 
@@ -123,5 +132,6 @@
         private ToolStripMenuItem budgetCategoriesToolStripMenuItem;
         private ToolStripMenuItem operationsBudgetToolStripMenuItem;
         private ToolStripMenuItem budgetPlansToolStripMenuItem;
+        private ToolStripMenuItem wordReportsToolStripMenuItem;
     }
 }
