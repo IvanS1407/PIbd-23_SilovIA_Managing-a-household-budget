@@ -38,6 +38,7 @@
             reportsToolStripMenuItem = new ToolStripMenuItem();
             wordReportsToolStripMenuItem = new ToolStripMenuItem();
             отчетыВExcelToolStripMenuItem = new ToolStripMenuItem();
+            тратыПоКатегориямToolStripMenuItem = new ToolStripMenuItem();
             menuStripHeader.SuspendLayout();
             SuspendLayout();
             // 
@@ -95,7 +96,7 @@
             // 
             // reportsToolStripMenuItem
             // 
-            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordReportsToolStripMenuItem, отчетыВExcelToolStripMenuItem });
+            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordReportsToolStripMenuItem, отчетыВExcelToolStripMenuItem, тратыПоКатегориямToolStripMenuItem });
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
             reportsToolStripMenuItem.Size = new Size(71, 23);
             reportsToolStripMenuItem.Text = "Отчеты";
@@ -103,16 +104,23 @@
             // wordReportsToolStripMenuItem
             // 
             wordReportsToolStripMenuItem.Name = "wordReportsToolStripMenuItem";
-            wordReportsToolStripMenuItem.Size = new Size(206, 24);
+            wordReportsToolStripMenuItem.Size = new Size(221, 24);
             wordReportsToolStripMenuItem.Text = "Отчеты в Word";
             wordReportsToolStripMenuItem.Click += wordReportsToolStripMenuItem_Click;
             // 
             // отчетыВExcelToolStripMenuItem
             // 
             отчетыВExcelToolStripMenuItem.Name = "отчетыВExcelToolStripMenuItem";
-            отчетыВExcelToolStripMenuItem.Size = new Size(206, 24);
+            отчетыВExcelToolStripMenuItem.Size = new Size(221, 24);
             отчетыВExcelToolStripMenuItem.Text = "Отчеты в Excel";
             отчетыВExcelToolStripMenuItem.Click += отчетыВExcelToolStripMenuItem_Click;
+            // 
+            // тратыПоКатегориямToolStripMenuItem
+            // 
+            тратыПоКатегориямToolStripMenuItem.Name = "тратыПоКатегориямToolStripMenuItem";
+            тратыПоКатегориямToolStripMenuItem.Size = new Size(221, 24);
+            тратыПоКатегориямToolStripMenuItem.Text = "Траты по категориям";
+            тратыПоКатегориямToolStripMenuItem.Click += тратыПоКатегориямToolStripMenuItem_Click;
             // 
             // FormBudgetManager
             // 
@@ -142,5 +150,6 @@
         private ToolStripMenuItem budgetPlansToolStripMenuItem;
         private ToolStripMenuItem wordReportsToolStripMenuItem;
         private ToolStripMenuItem отчетыВExcelToolStripMenuItem;
+        private ToolStripMenuItem тратыПоКатегориямToolStripMenuItem;
     }
 }
