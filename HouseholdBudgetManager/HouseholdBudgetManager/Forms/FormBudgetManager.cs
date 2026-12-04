@@ -73,11 +73,11 @@ public partial class FormBudgetManager : Form
         }
     }
 
-    private void отчетыВExcelToolStripMenuItem_Click(object sender, EventArgs e)
+    private void categoriesFactPlanToolStripMenuItem_Click(object sender, EventArgs e)
     {
         try
         {
-            _container.Resolve<FormExcelReport>().ShowDialog();
+            _container.Resolve<FormCategoriesFactPlanReport>().ShowDialog();
         }
         catch (Exception ex)
         {
@@ -85,7 +85,7 @@ public partial class FormBudgetManager : Form
         }
     }
 
-    private void тратыПоКатегориямToolStripMenuItem_Click(object sender, EventArgs e)
+    private void categoriesExpensesToolStripMenuItem_Click(object sender, EventArgs e)
     {
         try
         {

@@ -37,7 +37,7 @@
             budgetPlansToolStripMenuItem = new ToolStripMenuItem();
             reportsToolStripMenuItem = new ToolStripMenuItem();
             wordReportsToolStripMenuItem = new ToolStripMenuItem();
-            отчетыВExcelToolStripMenuItem = new ToolStripMenuItem();
+            categoriesFactPlanToolStripMenuItem = new ToolStripMenuItem();
             тратыПоКатегориямToolStripMenuItem = new ToolStripMenuItem();
             menuStripHeader.SuspendLayout();
             SuspendLayout();
@@ -96,7 +96,7 @@
             // 
             // reportsToolStripMenuItem
             // 
-            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordReportsToolStripMenuItem, отчетыВExcelToolStripMenuItem, тратыПоКатегориямToolStripMenuItem });
+            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordReportsToolStripMenuItem, categoriesFactPlanToolStripMenuItem, тратыПоКатегориямToolStripMenuItem });
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
             reportsToolStripMenuItem.Size = new Size(71, 23);
             reportsToolStripMenuItem.Text = "Отчеты";
@@ -104,23 +104,23 @@
             // wordReportsToolStripMenuItem
             // 
             wordReportsToolStripMenuItem.Name = "wordReportsToolStripMenuItem";
-            wordReportsToolStripMenuItem.Size = new Size(221, 24);
-            wordReportsToolStripMenuItem.Text = "Отчеты в Word";
+            wordReportsToolStripMenuItem.Size = new Size(292, 24);
+            wordReportsToolStripMenuItem.Text = "Отчеты по справочникам";
             wordReportsToolStripMenuItem.Click += wordReportsToolStripMenuItem_Click;
             // 
-            // отчетыВExcelToolStripMenuItem
+            // categoriesFactPlanToolStripMenuItem
             // 
-            отчетыВExcelToolStripMenuItem.Name = "отчетыВExcelToolStripMenuItem";
-            отчетыВExcelToolStripMenuItem.Size = new Size(221, 24);
-            отчетыВExcelToolStripMenuItem.Text = "Отчеты в Excel";
-            отчетыВExcelToolStripMenuItem.Click += отчетыВExcelToolStripMenuItem_Click;
+            categoriesFactPlanToolStripMenuItem.Name = "categoriesFactPlanToolStripMenuItem";
+            categoriesFactPlanToolStripMenuItem.Size = new Size(292, 24);
+            categoriesFactPlanToolStripMenuItem.Text = "Отчеты по операциям и планам";
+            categoriesFactPlanToolStripMenuItem.Click += categoriesFactPlanToolStripMenuItem_Click;
             // 
             // тратыПоКатегориямToolStripMenuItem
             // 
             тратыПоКатегориямToolStripMenuItem.Name = "тратыПоКатегориямToolStripMenuItem";
-            тратыПоКатегориямToolStripMenuItem.Size = new Size(221, 24);
+            тратыПоКатегориямToolStripMenuItem.Size = new Size(292, 24);
             тратыПоКатегориямToolStripMenuItem.Text = "Траты по категориям";
-            тратыПоКатегориямToolStripMenuItem.Click += тратыПоКатегориямToolStripMenuItem_Click;
+            тратыПоКатегориямToolStripMenuItem.Click += categoriesExpensesToolStripMenuItem_Click;
             // 
             // FormBudgetManager
             // 
@@ -149,7 +149,7 @@
         private ToolStripMenuItem operationsBudgetToolStripMenuItem;
         private ToolStripMenuItem budgetPlansToolStripMenuItem;
         private ToolStripMenuItem wordReportsToolStripMenuItem;
-        private ToolStripMenuItem отчетыВExcelToolStripMenuItem;
+        private ToolStripMenuItem categoriesFactPlanToolStripMenuItem;
         private ToolStripMenuItem тратыПоКатегориямToolStripMenuItem;
     }
 }

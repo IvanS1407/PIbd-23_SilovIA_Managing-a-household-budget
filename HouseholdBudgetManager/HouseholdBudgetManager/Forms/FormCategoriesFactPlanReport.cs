@@ -4,10 +4,10 @@ using Unity;
 
 namespace HouseholdBudgetManager.Forms;
 
-public partial class FormExcelReport : Form
+public partial class FormCategoriesFactPlanReport : Form
 {
     private readonly IUnityContainer _container;
-    public FormExcelReport(IUnityContainer container, IBudgetCategoryRepository budgetCategoryRepository)
+    public FormCategoriesFactPlanReport(IUnityContainer container, IBudgetCategoryRepository budgetCategoryRepository)
     {
         InitializeComponent();
         _container = container ?? throw new ArgumentNullException(nameof(container));

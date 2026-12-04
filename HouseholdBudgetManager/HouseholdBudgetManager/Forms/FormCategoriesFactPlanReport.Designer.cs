@@ -1,6 +1,6 @@
 ﻿namespace HouseholdBudgetManager.Forms
 {
-    partial class FormExcelReport
+    partial class FormCategoriesFactPlanReport
     {
         /// <summary>
         /// Required designer variable.
