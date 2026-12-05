@@ -36,6 +36,9 @@
             operationsBudgetToolStripMenuItem = new ToolStripMenuItem();
             budgetPlansToolStripMenuItem = new ToolStripMenuItem();
             reportsToolStripMenuItem = new ToolStripMenuItem();
+            wordReportsToolStripMenuItem = new ToolStripMenuItem();
+            categoriesFactPlanToolStripMenuItem = new ToolStripMenuItem();
+            тратыПоКатегориямToolStripMenuItem = new ToolStripMenuItem();
             menuStripHeader.SuspendLayout();
             SuspendLayout();
             // 
@@ -80,22 +83,44 @@
             // operationsBudgetToolStripMenuItem
             // 
             operationsBudgetToolStripMenuItem.Name = "operationsBudgetToolStripMenuItem";
-            operationsBudgetToolStripMenuItem.Size = new Size(206, 24);
+            operationsBudgetToolStripMenuItem.Size = new Size(189, 24);
             operationsBudgetToolStripMenuItem.Text = "Операции";
             operationsBudgetToolStripMenuItem.Click += operationsBudgetToolStripMenuItem_Click;
             // 
             // budgetPlansToolStripMenuItem
             // 
             budgetPlansToolStripMenuItem.Name = "budgetPlansToolStripMenuItem";
-            budgetPlansToolStripMenuItem.Size = new Size(206, 24);
+            budgetPlansToolStripMenuItem.Size = new Size(189, 24);
             budgetPlansToolStripMenuItem.Text = "Планы бюджета";
             budgetPlansToolStripMenuItem.Click += budgetPlansToolStripMenuItem_Click;
             // 
             // reportsToolStripMenuItem
             // 
+            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordReportsToolStripMenuItem, categoriesFactPlanToolStripMenuItem, тратыПоКатегориямToolStripMenuItem });
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
             reportsToolStripMenuItem.Size = new Size(71, 23);
             reportsToolStripMenuItem.Text = "Отчеты";
+            // 
+            // wordReportsToolStripMenuItem
+            // 
+            wordReportsToolStripMenuItem.Name = "wordReportsToolStripMenuItem";
+            wordReportsToolStripMenuItem.Size = new Size(292, 24);
+            wordReportsToolStripMenuItem.Text = "Отчеты по справочникам";
+            wordReportsToolStripMenuItem.Click += wordReportsToolStripMenuItem_Click;
+            // 
+            // categoriesFactPlanToolStripMenuItem
+            // 
+            categoriesFactPlanToolStripMenuItem.Name = "categoriesFactPlanToolStripMenuItem";
+            categoriesFactPlanToolStripMenuItem.Size = new Size(292, 24);
+            categoriesFactPlanToolStripMenuItem.Text = "Отчеты по операциям и планам";
+            categoriesFactPlanToolStripMenuItem.Click += categoriesFactPlanToolStripMenuItem_Click;
+            // 
+            // тратыПоКатегориямToolStripMenuItem
+            // 
+            тратыПоКатегориямToolStripMenuItem.Name = "тратыПоКатегориямToolStripMenuItem";
+            тратыПоКатегориямToolStripMenuItem.Size = new Size(292, 24);
+            тратыПоКатегориямToolStripMenuItem.Text = "Траты по категориям";
+            тратыПоКатегориямToolStripMenuItem.Click += categoriesExpensesToolStripMenuItem_Click;
             // 
             // FormBudgetManager
             // 
@@ -123,5 +148,8 @@
         private ToolStripMenuItem budgetCategoriesToolStripMenuItem;
         private ToolStripMenuItem operationsBudgetToolStripMenuItem;
         private ToolStripMenuItem budgetPlansToolStripMenuItem;
+        private ToolStripMenuItem wordReportsToolStripMenuItem;
+        private ToolStripMenuItem categoriesFactPlanToolStripMenuItem;
+        private ToolStripMenuItem тратыПоКатегориямToolStripMenuItem;
     }
 }
